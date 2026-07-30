@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SolarPro — Встановлення сонячних панелей «під ключ»</title>
-<meta name="description" content="Проєктування, монтаж та обслуговування сонячних електростанцій для дому та бізнесу. Безкоштовна консультація.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta name="description" content="Проєктування та монтаж сонячних електростанцій «під ключ» для дому та бізнесу. Безкоштовна консультація.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
@@ -66,7 +68,15 @@ section{position:relative}
 .btn-primary{
   background:linear-gradient(120deg,var(--teal-500),var(--teal-600));
   color:#fff;box-shadow:0 12px 30px rgba(13,148,136,.35);
+  position:relative;overflow:hidden;
 }
+/* повільний світловий проблиск по кнопці */
+.btn-primary::after{
+  content:"";position:absolute;top:0;left:-60%;width:38%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);
+  transform:skewX(-18deg);animation:btnShine 6s ease-in-out infinite;pointer-events:none;
+}
+@keyframes btnShine{0%,74%{left:-60%}100%{left:135%}}
 .btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(13,148,136,.45)}
 .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.4);backdrop-filter:blur(6px)}
 .btn-ghost:hover{background:rgba(255,255,255,.25);transform:translateY(-3px)}
@@ -87,11 +97,12 @@ header.nav.scrolled{
 .logo{display:flex;align-items:center;gap:11px;font-family:'Unbounded';font-weight:700;font-size:20px;color:#fff;transition:.35s}
 header.nav.scrolled .logo{color:var(--ink-900)}
 .logo-mark{
-  width:40px;height:40px;border-radius:12px;flex:none;
-  background:linear-gradient(135deg,var(--sun-400),var(--teal-500));
-  display:grid;place-items:center;box-shadow:0 8px 20px rgba(20,184,166,.35);
+  width:44px;height:44px;border-radius:12px;flex:none;overflow:hidden;
+  background:#fff;display:grid;place-items:center;
+  box-shadow:0 6px 18px rgba(3,40,38,.20);
 }
-.logo-mark svg{width:22px;height:22px;color:#fff}
+/* у файлі логотипа є порожні поля — трохи збільшуємо, щоб іконка читалась */
+.logo-mark img{width:126%;height:126%;object-fit:contain;display:block}
 .nav-links{display:flex;align-items:center;gap:32px}
 .nav-links a{font-weight:600;font-size:15px;color:rgba(255,255,255,.9);transition:.25s;position:relative}
 header.nav.scrolled .nav-links a{color:var(--ink-700)}
@@ -115,7 +126,7 @@ header.nav.scrolled .burger span{background:var(--ink-900)}
 }
 .hero-bg{
   position:absolute;inset:0;
-  background-image:url('https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1800&q=80');
+  background-image:url('photos/solar-roof-hero.jpg');
   background-size:cover;background-position:center;opacity:.28;mix-blend-mode:luminosity;
   animation:slowZoom 22s ease-in-out infinite alternate;
 }
@@ -126,6 +137,14 @@ header.nav.scrolled .burger span{background:var(--ink-900)}
   top:-120px;right:-80px;filter:blur(20px);animation:float 9s ease-in-out infinite;
 }
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(30px)}}
+/* поле світлових частинок («фотони») */
+#heroParticles{position:absolute;inset:0;z-index:1;pointer-events:none}
+/* м'яке світіння за курсором */
+.hero-cursor{
+  position:absolute;width:460px;height:460px;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle,rgba(203,255,252,.15),transparent 66%);
+  transform:translate(-50%,-50%);opacity:0;transition:opacity .6s ease;will-change:left,top;
+}
 .hero .wrap{position:relative;z-index:3}
 .hero-content{max-width:760px}
 .hero .badge{
@@ -141,10 +160,6 @@ header.nav.scrolled .burger span{background:var(--ink-900)}
 .hero-stats{display:flex;gap:40px;margin-top:56px;flex-wrap:wrap}
 .hero-stat .n{font-family:'Unbounded';font-size:34px;font-weight:700;color:#fff;line-height:1}
 .hero-stat .l{color:rgba(215,255,251,.7);font-size:14px;margin-top:6px}
-.scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:3;color:rgba(255,255,255,.6);font-size:12px;letter-spacing:.2em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px}
-.scroll-cue .mouse{width:24px;height:38px;border:2px solid rgba(255,255,255,.5);border-radius:14px;display:flex;justify-content:center;padding-top:7px}
-.scroll-cue .mouse::before{content:"";width:4px;height:8px;background:#fff;border-radius:3px;animation:wheel 1.6s infinite}
-@keyframes wheel{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(12px)}}
 
 /* хвиля-роздільник */
 .wave{position:absolute;bottom:-1px;left:0;width:100%;line-height:0;z-index:2}
@@ -176,7 +191,7 @@ header.nav.scrolled .burger span{background:var(--ink-900)}
 
 /* Про панелі — split */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.split-media{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:4/3;background:linear-gradient(135deg,var(--teal-600),var(--teal-700))}
+.split-media{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:4/5;background:linear-gradient(135deg,var(--teal-600),var(--teal-700))}
 .split-media .ph{position:absolute;inset:0;background-size:cover;background-position:center;transition:.6s}
 .split-media:hover .ph{transform:scale(1.06)}
 .split-media .tag{
@@ -218,12 +233,103 @@ header.nav.scrolled .burger span{background:var(--ink-900)}
 .step h3{font-size:19px;margin:8px 0 8px;font-family:'Manrope';font-weight:700}
 .step p{color:var(--ink-500);font-size:14.5px}
 
+/* ===== Інтерактивна сцена «як енергія йде у ваш дім» ===== */
+.scene{
+  border-radius:26px;overflow:hidden;box-shadow:var(--shadow-md);
+  background:var(--paper-soft);border:1px solid var(--line);
+}
+.ls-frame{position:relative}
+.ls-stage{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--ink-900)}
+.ls-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* м'який цикл день -> вечір */
+.ls-dusk{
+  position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;
+  background:linear-gradient(180deg,rgba(4,34,50,.9),rgba(2,22,32,.62));
+  animation:lsDusk 20s ease-in-out infinite;
+}
+@keyframes lsDusk{0%,26%{opacity:0}46%,78%{opacity:.52}100%{opacity:0}}
+.ls-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.ls-halo{animation:lsHalo 2.6s ease-in-out infinite}
+@keyframes lsHalo{0%,100%{opacity:.4}50%{opacity:.92}}
+.ls-flow{animation:lsFlowRun 1.9s linear infinite}
+@keyframes lsFlowRun{to{stroke-dashoffset:-164}}
+/* кнопки-точки */
+.ls-hot{
+  position:absolute;z-index:4;transform:translate(-50%,-50%);
+  width:44px;height:44px;border-radius:50%;border:none;cursor:pointer;padding:0;
+  background:#fff;color:var(--ink-900);display:grid;place-items:center;
+  box-shadow:0 6px 20px rgba(3,40,38,.38);transition:transform .25s,background .25s;
+}
+.ls-hot::before{
+  content:"";position:absolute;inset:-6px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.55);animation:lsPing 2.4s ease-out infinite;
+}
+@keyframes lsPing{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.ls-hot:hover{transform:translate(-50%,-50%) scale(1.12)}
+.ls-hot.open{background:var(--teal-600);color:#fff;z-index:6}
+.ls-hot.open::before{display:none}
+.ls-hot svg{width:18px;height:18px}
+.ls-hot .x{display:none}
+.ls-hot.open .plus{display:none}
+.ls-hot.open .x{display:block}
+/* картка з поясненням */
+.ls-card{
+  position:absolute;right:3%;bottom:3%;z-index:5;display:none;
+  width:min(38%,382px);background:#fff;border-radius:var(--radius);
+  box-shadow:0 24px 60px rgba(3,40,38,.4);padding:18px 20px 20px;
+  flex-direction:column;gap:9px;
+}
+.ls-card.open{display:flex;animation:lsPop .42s cubic-bezier(.2,.7,.3,1)}
+@keyframes lsPop{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.ls-card img{width:100%;height:120px;object-fit:cover;border-radius:10px}
+.ls-card .nm{font-weight:800;font-size:16px;color:var(--ink-900);line-height:1.3}
+.ls-card p{font-size:14px;color:var(--ink-500);line-height:1.5}
+.ls-card a{
+  align-self:flex-start;font-size:13.5px;font-weight:700;color:var(--teal-600);
+  border-bottom:1.5px solid var(--teal-100);padding-bottom:2px;
+}
+.ls-card a:hover{color:var(--teal-700)}
+.ls-hint{
+  position:absolute;top:14px;right:14px;z-index:3;
+  font-size:12.5px;color:#fff;letter-spacing:.02em;pointer-events:none;
+  background:rgba(3,40,38,.55);backdrop-filter:blur(6px);
+  padding:7px 13px;border-radius:100px;transition:opacity .35s;
+}
+.ls-stage.touched .ls-hint{opacity:0}
+/* підписи-кроки під сценою */
+.scene-steps{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  padding:22px 26px;background:#fff;border-top:1px solid var(--line);
+}
+.scene-steps div{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--ink-500)}
+.scene-steps b{display:block;color:var(--ink-900);font-size:15px;font-weight:700}
+.scene-steps .n{
+  width:28px;height:28px;border-radius:9px;flex:none;display:grid;place-items:center;
+  background:var(--teal-50);color:var(--teal-600);font-weight:800;font-size:13px;
+}
+@media(max-width:760px){
+  /* пропорцію лишаємо 4:3, щоб точки не зʼїжджали з обʼєктів на фото */
+  .ls-hot{width:38px;height:38px}
+  .ls-hot svg{width:16px;height:16px}
+  /* на телефоні картка не перекриває сцену, а стає під нею */
+  .ls-card{
+    position:static;width:auto;right:auto;bottom:auto;
+    border-radius:0;box-shadow:none;border-top:1px solid var(--line);
+    padding:16px 18px 18px;
+  }
+  .ls-card.open{animation:none}
+  .ls-card img{height:150px}
+  .scene-steps{grid-template-columns:1fr 1fr;gap:12px;padding:18px}
+  .scene-steps div{font-size:13.5px;align-items:flex-start}
+  .scene-steps .n{margin-top:2px}
+}
+
 /* Статистика */
 .stats{
   background:linear-gradient(135deg,var(--ink-900),var(--teal-700));border-radius:32px;
   padding:56px 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:30px;color:#fff;position:relative;overflow:hidden;
 }
-.stats::before{content:"";position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1600&q=80');background-size:cover;background-position:center;opacity:.12;mix-blend-mode:luminosity}
+.stats::before{content:"";position:absolute;inset:0;background:url('photos/solar-ground-large.jpg');background-size:cover;background-position:center;opacity:.12;mix-blend-mode:luminosity}
 .stat-i{position:relative;text-align:center}
 .stat-i .n{font-family:'Unbounded';font-size:clamp(34px,5vw,52px);font-weight:700;background:linear-gradient(120deg,#fff,var(--sun-400));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .stat-i .l{color:rgba(255,255,255,.75);font-size:14.5px;margin-top:6px}
@@ -299,9 +405,16 @@ footer{background:var(--ink-900);color:#cfe6e3;padding:60px 0 30px;margin-top:10
 .foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;color:#7ea19d;font-size:13.5px}
 
 /* Reveal-анімація */
-.reveal{opacity:0;transform:translateY(34px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+.reveal{opacity:0;transform:translateY(34px);transition:1.05s cubic-bezier(.16,.84,.28,1)}
 .reveal.in{opacity:1;transform:none}
-.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}.reveal.d4{transition-delay:.4s}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}.reveal.d4{transition-delay:.48s}
+
+/* Повага до системного налаштування «зменшити рух» */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  .reveal{opacity:1 !important;transform:none !important}
+  #heroParticles,.hero-cursor{display:none}
+}
 
 /* Мобільне меню */
 .mobile-menu{position:fixed;inset:0;z-index:200;background:rgba(6,64,62,.98);backdrop-filter:blur(10px);display:none;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:0 28px}
@@ -344,7 +457,7 @@ footer{background:var(--ink-900);color:#cfe6e3;padding:60px 0 30px;margin-top:10
   <div class="wrap nav-inner">
     <a href="#top" class="logo">
       <span class="logo-mark">
-        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></g></svg>
+        <img src="favicon.png" alt="SolarPro — логотип" width="44" height="44">
       </span>
       SolarPro
     </a>
@@ -380,11 +493,13 @@ footer{background:var(--ink-900);color:#cfe6e3;padding:60px 0 30px;margin-top:10
 <section class="hero" id="top">
   <div class="hero-bg"></div>
   <div class="hero-glow"></div>
+  <canvas id="heroParticles" aria-hidden="true"></canvas>
+  <div class="hero-cursor" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-content">
       <span class="badge"><span class="dot"></span> Приймаємо заявки на монтаж • сезон 2026</span>
       <h1>Сонячні панелі <span class="hl">«під ключ»</span><br>для вашого дому та бізнесу</h1>
-      <p class="sub">Проєктуємо, встановлюємо та обслуговуємо сонячні електростанції. Ви економите на електроенергії з першого дня — ми беремо на себе все: від розрахунку до запуску.</p>
+      <p class="sub">Проєктуємо та встановлюємо сонячні електростанції. Ви економите на електроенергії з першого дня — ми беремо на себе все: від розрахунку до запуску.</p>
       <div class="hero-actions">
         <a href="#consult" class="btn btn-primary">
           Безкоштовна консультація
@@ -399,7 +514,6 @@ footer{background:var(--ink-900);color:#cfe6e3;padding:60px 0 30px;margin-top:10
       </div>
     </div>
   </div>
-  <div class="scroll-cue"><span class="mouse"></span>гортайте вниз</div>
   <div class="wave">
     <svg viewBox="0 0 1440 70" preserveAspectRatio="none" fill="#ffffff"><path d="M0,40 C360,80 720,0 1080,30 C1260,45 1380,60 1440,55 L1440,70 L0,70 Z"/></svg>
   </div>
@@ -417,7 +531,7 @@ footer{background:var(--ink-900);color:#cfe6e3;padding:60px 0 30px;margin-top:10
       <div class="card reveal">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
         <h3>Економія до 90%</h3>
-        <p>Знижуйте рахунки за електроенергію одразу після запуску станції. Надлишок можна продавати за «зеленим» тарифом.</p>
+        <p>Знижуйте рахунки за електроенергію одразу після запуску станції — власний струм замість дорогого мережевого.</p>
       </div>
       <div class="card reveal d1">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
@@ -432,7 +546,7 @@ footer{background:var(--ink-900);color:#cfe6e3;padding:60px 0 30px;margin-top:10
       <div class="card reveal">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
         <h3>Гарантія та надійність</h3>
-        <p>Панелі служать 25+ років. Ми даємо гарантію на обладнання та монтаж і супроводжуємо станцію.</p>
+        <p>Панелі служать 25+ років. Ми даємо гарантію на встановлене обладнання та на виконаний монтаж.</p>
       </div>
       <div class="card reveal d1">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
@@ -452,7 +566,7 @@ footer{background:var(--ink-900);color:#cfe6e3;padding:60px 0 30px;margin-top:10
 <section class="section" id="about" style="background:var(--paper-soft)">
   <div class="wrap split">
     <div class="split-media reveal">
-      <div class="ph" style="background-image:url('https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1200&q=80')"></div>
+      <div class="ph" style="background-image:url('photos/solar-inverter.jpg')"></div>
       <div class="tag"><b>≈ 4–6 років</b><span>середній строк окупності станції</span></div>
     </div>
     <div class="reveal d1">
@@ -465,6 +579,76 @@ footer{background:var(--ink-900);color:#cfe6e3;padding:60px 0 30px;margin-top:10
         <li><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Автономні рішення</b><p>Для об'єктів без підключення до мережі.</p></div></li>
       </ul>
       <a href="#consult" class="btn btn-dark" style="margin-top:30px">Підібрати станцію під мій дім</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== АНІМОВАНА СХЕМА: ЕНЕРГІЯ В ДОМІ ===================== -->
+<section class="section" id="scheme" style="padding-top:40px">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow reveal">Наочно</span>
+      <h2 class="reveal d1">Від сонця — до вашої розетки</h2>
+      <p class="lead reveal d2">Удень панелі виробляють струм і заряджають акумулятор. Увечері та під час відключень ваш дім живиться накопиченою енергією.</p>
+    </div>
+
+    <div class="scene reveal d1">
+      <div class="ls-frame">
+      <div class="ls-stage" id="lsStage">
+        <img class="ls-photo" src="photos/solar-roof-hero.jpg" alt="Сонячні панелі на даху — реальний об'єкт">
+        <div class="ls-dusk" aria-hidden="true"></div>
+
+        <svg class="ls-svg" viewBox="0 0 1600 1200" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <filter id="lsBlurBig" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="10"/></filter>
+            <filter id="lsBlurSm" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+          </defs>
+          <path id="lsPath" class="ls-halo" d="M700,900 L700,1070 L430,1070" fill="none" stroke="#2dd4cf" stroke-width="15"
+                stroke-linecap="round" stroke-linejoin="round" filter="url(#lsBlurBig)"/>
+          <path d="M700,900 L700,1070 L430,1070" fill="none" stroke="#d7fffb" stroke-width="4.5"
+                stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>
+          <path class="ls-flow" d="M700,900 L700,1070 L430,1070" fill="none" stroke="#ffffff" stroke-width="7"
+                stroke-linecap="round" stroke-dasharray="12 70" opacity=".95"/>
+          <circle r="11" fill="#9cfff5" filter="url(#lsBlurSm)">
+            <animateMotion dur="3s" repeatCount="indefinite"><mpath href="#lsPath"/></animateMotion>
+          </circle>
+          <circle r="8" fill="#eafffd" filter="url(#lsBlurSm)">
+            <animateMotion dur="3s" begin="1.5s" repeatCount="indefinite"><mpath href="#lsPath"/></animateMotion>
+          </circle>
+        </svg>
+
+        <button class="ls-hot" data-id="panel" style="left:22%;top:42%" aria-label="Сонячні панелі"><svg class="plus" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M12 5v14M5 12h14"/></svg><svg class="x" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button class="ls-hot" data-id="cable" style="left:43.8%;top:82%" aria-label="Кріплення та кабельна траса"><svg class="plus" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M12 5v14M5 12h14"/></svg><svg class="x" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button class="ls-hot" data-id="inv" style="left:26.9%;top:89%" aria-label="Інвертор і акумулятор"><svg class="plus" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M12 5v14M5 12h14"/></svg><svg class="x" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+
+        <div class="ls-hint">Натисніть «+», щоб дізнатися більше</div>
+      </div>
+        <div class="ls-card" data-card="panel">
+          <img src="photos/solar-roof-blue.jpg" alt="Сонячні панелі на даху">
+          <div class="nm">Сонячні панелі</div>
+          <p>Монокристалічні модулі вловлюють світло й виробляють постійний струм — навіть у похмуру погоду.</p>
+          <a href="#consult">Порахувати для мого даху →</a>
+        </div>
+        <div class="ls-card" data-card="cable">
+          <img src="photos/solar-ground-frame.jpg" alt="Кріплення та кабельна траса">
+          <div class="nm">Кріплення та кабельна траса</div>
+          <p>Міцні оцинковані конструкції та захищена проводка від панелей до інвертора. Монтуємо без пошкодження покрівлі.</p>
+          <a href="#consult">Дізнатися про монтаж →</a>
+        </div>
+        <div class="ls-card" data-card="inv">
+          <img src="photos/solar-inverter.jpg" alt="Інвертор і акумулятор">
+          <div class="nm">Інвертор і акумулятор</div>
+          <p>Інвертор перетворює струм на звичайні 220В, а акумулятор накопичує запас — щоб світло було й під час відключень. Встановлюємо всередині будинку.</p>
+          <a href="#consult">Підібрати обладнання →</a>
+        </div>
+      </div>
+
+      <div class="scene-steps">
+        <div><span class="n">1</span><span><b>Сонце</b>світло падає на панелі</span></div>
+        <div><span class="n">2</span><span><b>Панелі</b>виробляють струм</span></div>
+        <div><span class="n">3</span><span><b>Інвертор</b>перетворює на 220В</span></div>
+        <div><span class="n">4</span><span><b>Ваш дім</b>світло навіть увечері</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -490,22 +674,8 @@ footer{background:var(--ink-900);color:#cfe6e3;padding:60px 0 30px;margin-top:10
             <div class="svc-glow"></div>
             <div class="num">/ 02</div>
             <h3>Монтаж «під ключ»</h3>
-            <p>Доставляємо обладнання, встановлюємо панелі, інвертор та підключаємо систему. Прибираємо за собою й запускаємо станцію. Ви одразу бачите генерацію в застосунку.</p>
+            <p>Доставляємо обладнання, встановлюємо панелі, інвертор та підключаємо систему. Запускаємо станцію — і ви одразу бачите генерацію в застосунку.</p>
             <div class="price">Вартість — <b>індивідуально</b></div>
-          </div>
-          <div class="svc reveal d2">
-            <div class="svc-glow"></div>
-            <div class="num">/ 03</div>
-            <h3>Обслуговування та сервіс</h3>
-            <p>Планове чищення панелей, діагностика інвертора, оновлення й ремонт. Ваша станція завжди працює на повну потужність упродовж усього строку служби.</p>
-            <div class="price">Сервіс — <b>за домовленістю</b></div>
-          </div>
-          <div class="svc reveal d3">
-            <div class="svc-glow"></div>
-            <div class="num">/ 04</div>
-            <h3>Оформлення «зеленого» тарифу</h3>
-            <p>Допомагаємо з документами для продажу надлишку електроенергії в мережу. Ви заробляєте на сонці, а всю бюрократію беремо на себе.</p>
-            <div class="price">Супровід — <b>включено</b></div>
           </div>
         </div>
       </div>
@@ -547,14 +717,14 @@ footer{background:var(--ink-900);color:#cfe6e3;padding:60px 0 30px;margin-top:10
     <div class="section-head center">
       <span class="eyebrow reveal">Приклади робіт</span>
       <h2 class="reveal d1">Об'єкти, де вже світить наше сонце</h2>
-      <p class="lead reveal d2">Кілька станцій, які ми спроєктували та встановили. Скоро тут з'являться фото наших реальних об'єктів.</p>
+      <p class="lead reveal d2">Реальні станції, які ми спроєктували та встановили — дахові й наземні, для приватних будинків та господарств.</p>
     </div>
     <div class="gallery">
-      <div class="g-item big reveal"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=1000&q=80')"></div><div class="cap"><b>Приватний будинок</b><span>Мережева станція 10 кВт</span></div></div>
-      <div class="g-item reveal d1"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1559302504-64aae6ca6b6d?auto=format&fit=crop&w=800&q=80')"></div><div class="cap"><b>Дах під ключ</b><span>Монтаж за 2 дні</span></div></div>
-      <div class="g-item reveal d2"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=800&q=80')"></div><div class="cap"><b>Гібридна система</b><span>З акумулятором 15 кВт·год</span></div></div>
-      <div class="g-item wide reveal"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1545209463-e2825498edbf?auto=format&fit=crop&w=1200&q=80')"></div><div class="cap"><b>Комерційний об'єкт</b><span>Наземна станція 30 кВт</span></div></div>
-      <div class="g-item reveal d1"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1592833159155-c62df1b65634?auto=format&fit=crop&w=800&q=80')"></div><div class="cap"><b>Заміський дім</b><span>Автономне рішення</span></div></div>
+      <div class="g-item big reveal"><div class="ph" style="background-image:url('photos/solar-house-white.jpg')"></div><div class="cap"><b>Приватний будинок</b><span>Панелі на скатному даху</span></div></div>
+      <div class="g-item reveal d1"><div class="ph" style="background-image:url('photos/solar-roof-blue.jpg')"></div><div class="cap"><b>Монтаж на металочерепиці</b><span>Без пошкодження покрівлі</span></div></div>
+      <div class="g-item reveal d2"><div class="ph" style="background-image:url('photos/solar-roof-install.jpg')"></div><div class="cap"><b>Станція для дому</b><span>Монтаж на даху</span></div></div>
+      <div class="g-item wide reveal"><div class="ph" style="background-image:url('photos/solar-ground-two.jpg')"></div><div class="cap"><b>Наземна станція</b><span>Два масиви на ділянці</span></div></div>
+      <div class="g-item reveal d1"><div class="ph" style="background-image:url('photos/solar-ground-frame.jpg')"></div><div class="cap"><b>Наземна конструкція</b><span>Міцний оцинкований каркас</span></div></div>
     </div>
   </div>
 </section>
@@ -586,25 +756,24 @@ footer{background:var(--ink-900);color:#cfe6e3;padding:60px 0 30px;margin-top:10
           <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
           <div class="field">
             <label for="name">Ваше ім'я *</label>
-            <input type="text" id="name" name="Ім'я" placeholder="Наприклад, Олександр" required>
+            <input type="text" id="name" name="Name" placeholder="Наприклад, Олександр" required>
           </div>
           <div class="field">
             <label for="phone">Телефон *</label>
-            <input type="tel" id="phone" name="Телефон" placeholder="+380 __ ___ __ __" required>
+            <input type="tel" id="phone" name="Phone" placeholder="+380 __ ___ __ __" required>
           </div>
           <div class="field">
             <label for="type">Що вас цікавить?</label>
-            <select id="type" name="Послуга">
+            <select id="type" name="Service">
               <option>Станція для приватного дому</option>
               <option>Станція для бізнесу</option>
               <option>Гібридна система з акумулятором</option>
-              <option>Обслуговування наявної станції</option>
               <option>Ще не визначився(лась)</option>
             </select>
           </div>
           <div class="field">
             <label for="msg">Коментар</label>
-            <textarea id="msg" name="Коментар" placeholder="Місто, тип даху, приблизне споживання — усе, що вважаєте важливим"></textarea>
+            <textarea id="msg" name="Comment" placeholder="Місто, тип даху, приблизне споживання — усе, що вважаєте важливим"></textarea>
           </div>
           <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Відправити заявку</button>
           <p class="form-note">Натискаючи кнопку, ви погоджуєтесь на обробку персональних даних.</p>
@@ -654,10 +823,10 @@ footer{background:var(--ink-900);color:#cfe6e3;padding:60px 0 30px;margin-top:10
     <div class="foot-top">
       <div class="foot-brand">
         <a href="#top" class="logo">
-          <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></g></svg></span>
+          <span class="logo-mark"><img src="favicon.png" alt="SolarPro — логотип" width="44" height="44"></span>
           SolarPro
         </a>
-        <p>Встановлення сонячних електростанцій «під ключ» для дому та бізнесу. Проєктування, монтаж, сервіс і супровід «зеленого» тарифу.</p>
+        <p>Встановлення сонячних електростанцій «під ключ» для дому та бізнесу. Проєктування, монтаж і запуск станції.</p>
       </div>
       <div class="foot-col">
         <h4>Розділи</h4>
@@ -716,6 +885,111 @@ const cio=new IntersectionObserver((entries)=>{
   entries.forEach(e=>{if(e.isIntersecting){runCounter(e.target);cio.unobserve(e.target)}});
 },{threshold:.5});
 document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+/* ===== Інтерактивна сцена: точки з поясненнями ===== */
+(function(){
+  const stage=document.getElementById('lsStage');
+  if(!stage) return;
+  const frame=stage.closest('.ls-frame')||stage.parentElement;
+  const hots=[...stage.querySelectorAll('.ls-hot')];
+  const cards=[...frame.querySelectorAll('.ls-card')];
+  let open=null;
+  function set(id){
+    open = (open===id) ? null : id;
+    stage.classList.add('touched');
+    hots.forEach(b=>b.classList.toggle('open', b.dataset.id===open));
+    cards.forEach(c=>c.classList.toggle('open', c.dataset.card===open));
+  }
+  hots.forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();set(b.dataset.id)}));
+  /* клік повз картку або Esc — закриваємо */
+  stage.addEventListener('click',e=>{ if(!e.target.closest('.ls-hot')&&open) set(open); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&open) set(open); });
+})();
+
+/* ===== Атмосферний рух у банері ===== */
+const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Поле світлових частинок — «фотони», що піднімаються до панелей */
+(function(){
+  const canvas=document.getElementById('heroParticles');
+  const hero=document.querySelector('.hero');
+  if(!canvas||!hero||REDUCE) return;
+  const ctx=canvas.getContext('2d');
+  let w=0,h=0,parts=[],running=false,raf=null;
+
+  function resize(){
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    w=hero.offsetWidth; h=hero.offsetHeight;
+    canvas.width=w*dpr; canvas.height=h*dpr;
+    canvas.style.width=w+'px'; canvas.style.height=h+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function spawn(fromBottom){
+    return {
+      x:Math.random()*w,
+      y:fromBottom ? h+Math.random()*40 : Math.random()*h,
+      r:Math.random()*1.7+.5,
+      vy:-(Math.random()*.32+.10),
+      vx:(Math.random()-.5)*.13,
+      a:Math.random()*.45+.16,
+      t:Math.random()*Math.PI*2
+    };
+  }
+  function build(){
+    const n = w<700 ? 65 : 140;
+    parts=Array.from({length:n},()=>spawn(false));
+  }
+  function frame(){
+    if(!running) return;
+    ctx.clearRect(0,0,w,h);
+    for(const p of parts){
+      p.y+=p.vy; p.x+=p.vx; p.t+=.02;
+      if(p.y<-10||p.x<-20||p.x>w+20) Object.assign(p,spawn(true));
+      const a=p.a*(.65+.35*Math.sin(p.t));
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(203,255,252,'+a.toFixed(3)+')';
+      ctx.fill();
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  function start(){ if(!running){running=true; frame();} }
+  function stop(){ running=false; if(raf) cancelAnimationFrame(raf); }
+
+  resize(); build(); start();
+  let rt;
+  window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{resize();build()},200)});
+  /* зупиняємо, коли банер поза екраном — щоб не витрачати батарею */
+  new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?start():stop())},{threshold:0}).observe(hero);
+})();
+
+/* М'яке світіння, що йде за курсором (лише на пристроях із мишею) */
+(function(){
+  const hero=document.querySelector('.hero'), glow=document.querySelector('.hero-cursor');
+  if(!hero||!glow||REDUCE||window.matchMedia('(hover: none)').matches) return;
+  hero.addEventListener('pointermove',e=>{
+    const r=hero.getBoundingClientRect();
+    glow.style.left=(e.clientX-r.left)+'px';
+    glow.style.top=(e.clientY-r.top)+'px';
+    glow.style.opacity='1';
+  },{passive:true});
+  hero.addEventListener('pointerleave',()=>{glow.style.opacity='0'});
+})();
+
+/* Легкий паралакс фону банера (через background-position, щоб не конфліктувати із зумом) */
+(function(){
+  const bg=document.querySelector('.hero-bg');
+  if(!bg||REDUCE) return;
+  let ticking=false;
+  window.addEventListener('scroll',()=>{
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(()=>{
+      const y=window.scrollY;
+      if(y<window.innerHeight*1.2) bg.style.backgroundPosition='center calc(50% + '+(y*0.09)+'px)';
+      ticking=false;
+    });
+  },{passive:true});
+})();
 
 /* Відправлення заявки на пошту через Web3Forms */
 const form=document.getElementById('leadForm');
