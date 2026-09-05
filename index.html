@@ -404,6 +404,146 @@ footer{background:var(--ink-900);color:#cfe6e3;padding:60px 0 30px;margin-top:10
 .foot-col a:hover{color:var(--teal-400)}
 .foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;color:#7ea19d;font-size:13.5px}
 
+/* ===================== КРЕДИТ ===================== */
+.cred-top{
+  background:linear-gradient(150deg,var(--ink-900),var(--teal-700));
+  border-radius:32px;padding:52px 46px;color:#fff;position:relative;overflow:hidden;
+}
+.cred-top::after{
+  content:"";position:absolute;width:420px;height:420px;border-radius:50%;top:-160px;right:-120px;
+  background:radial-gradient(circle,rgba(251,191,36,.32),transparent 66%);
+}
+.cred-top .in{position:relative;z-index:2}
+.cred-top h2{color:#fff;font-size:clamp(26px,3.6vw,40px);margin:14px 0 14px}
+.cred-top p.lead{color:rgba(226,255,252,.85)}
+.cred-rates{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:34px 0 8px;max-width:560px}
+.cred-rate{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius-sm,14px);padding:18px 16px;text-align:center}
+.cred-rate .v{font-family:'Unbounded';font-size:30px;font-weight:700;color:var(--sun-400);line-height:1}
+.cred-rate .l{font-size:13px;color:rgba(226,255,252,.78);margin-top:7px}
+.cred-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:34px}
+.cred-fact .v{font-family:'Unbounded';font-size:21px;font-weight:600;color:#fff}
+.cred-fact .l{font-size:13.5px;color:rgba(226,255,252,.72);margin-top:5px}
+.cred-cols{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;margin-top:24px}
+.cred-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px 30px}
+.cred-box h3{font-size:20px;font-family:'Manrope';font-weight:800;margin-bottom:16px}
+.cred-comp{display:flex;flex-direction:column;gap:12px}
+.cred-comp li{display:flex;align-items:center;gap:14px;padding:13px 15px;border-radius:12px;background:var(--paper-soft);list-style:none}
+.cred-comp .pc{font-family:'Unbounded';font-weight:700;font-size:19px;color:var(--teal-600);flex:none;width:52px}
+.cred-comp span{font-size:14.5px;color:var(--ink-500)}
+.cred-list{list-style:none;display:flex;flex-direction:column;gap:11px}
+.cred-list li{display:flex;gap:11px;align-items:flex-start;font-size:15px;color:var(--ink-500)}
+.cred-list li::before{
+  content:"";width:7px;height:7px;border-radius:50%;background:var(--teal-500);
+  flex:none;margin-top:8px;
+}
+.cred-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:24px}
+.cred-step{background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm,14px);padding:20px 18px}
+.cred-step .n{
+  width:26px;height:26px;border-radius:8px;display:grid;place-items:center;margin-bottom:11px;
+  background:var(--teal-500);color:#fff;font-weight:800;font-size:13px;font-family:'Unbounded';
+}
+.cred-step b{display:block;font-size:15px;color:var(--ink-900);margin-bottom:5px}
+.cred-step p{font-size:13.5px;color:var(--ink-500);line-height:1.5}
+.cred-note{
+  margin-top:22px;padding:18px 22px;border-radius:14px;background:var(--paper-soft2);
+  border-left:3px solid var(--teal-500);font-size:13.5px;color:var(--ink-500);line-height:1.6;
+}
+
+/* ===================== ПИТАННЯ (акордеон) ===================== */
+.faq{max-width:840px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq-item{border:1px solid var(--line);border-radius:var(--radius-sm,14px);background:#fff;overflow:hidden;transition:.3s}
+.faq-item.open{border-color:var(--teal-400);box-shadow:var(--shadow-sm)}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:20px 24px;background:none;border:none;cursor:pointer;text-align:left;
+  font-family:inherit;font-size:16.5px;font-weight:700;color:var(--ink-900);line-height:1.4;
+}
+.faq-q:hover{color:var(--teal-700)}
+.faq-q .chev{width:22px;height:22px;flex:none;color:var(--teal-600);transition:transform .35s}
+.faq-item.open .chev{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.7,.2,1)}
+.faq-a-in{padding:0 24px 22px;font-size:15.5px;color:var(--ink-500);line-height:1.65}
+.faq-a-in p+p{margin-top:10px}
+.faq-a-in b{color:var(--ink-900)}
+
+/* ===================== БЛОГ ===================== */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.post-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  cursor:pointer;transition:.35s;display:flex;flex-direction:column;text-align:left;
+  padding:0;font-family:inherit;
+}
+.post-card:hover{transform:translateY(-7px);box-shadow:var(--shadow-md);border-color:transparent}
+.post-card .cov{height:186px;background-size:cover;background-position:center;transition:.6s;flex:none}
+.post-card:hover .cov{transform:scale(1.05)}
+.post-card .bd{padding:22px 24px 24px;display:flex;flex-direction:column;gap:9px;flex:1}
+.post-meta{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--ink-400)}
+.post-tag{
+  background:var(--teal-50);color:var(--teal-700);font-weight:700;
+  padding:4px 10px;border-radius:100px;font-size:12px;
+}
+.post-card h3{font-size:18.5px;font-family:'Manrope';font-weight:800;line-height:1.35;color:var(--ink-900)}
+.post-card p{font-size:14.5px;color:var(--ink-500);line-height:1.55}
+.post-card .more{
+  margin-top:auto;padding-top:12px;font-size:14px;font-weight:700;color:var(--teal-600);
+  display:flex;align-items:center;gap:7px;
+}
+.post-card:hover .more{gap:11px}
+/* модальне вікно статті */
+.post-modal{
+  position:fixed;inset:0;z-index:300;display:none;
+  background:rgba(6,40,38,.62);backdrop-filter:blur(5px);
+  padding:28px 20px;overflow-y:auto;
+}
+.post-modal.open{display:block}
+.post-win{
+  max-width:760px;margin:0 auto;background:#fff;border-radius:var(--radius);
+  overflow:hidden;animation:lsPop .4s cubic-bezier(.2,.7,.3,1);position:relative;
+}
+.post-win .cov{height:280px;background-size:cover;background-position:center}
+.post-win .inner{padding:34px 40px 42px}
+.post-win h2{font-size:clamp(24px,3.4vw,34px);margin:14px 0 18px;line-height:1.2}
+.post-body{font-size:16px;color:var(--ink-500);line-height:1.75}
+.post-body p{margin-bottom:14px}
+.post-body h3{font-size:20px;color:var(--ink-900);margin:26px 0 12px;font-family:'Manrope';font-weight:800}
+.post-body ul{margin:0 0 14px 20px;display:flex;flex-direction:column;gap:8px}
+.post-body li{padding-left:4px}
+.post-body b{color:var(--ink-900)}
+.post-close{
+  position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:none;
+  background:rgba(255,255,255,.92);color:var(--ink-900);cursor:pointer;font-size:24px;line-height:1;
+  display:grid;place-items:center;box-shadow:0 6px 18px rgba(3,40,38,.28);transition:.25s;
+}
+.post-close:hover{background:#fff;transform:scale(1.08)}
+.post-cta{
+  margin-top:28px;padding:24px 26px;border-radius:var(--radius-sm,14px);
+  background:var(--paper-soft);display:flex;align-items:center;justify-content:space-between;
+  gap:18px;flex-wrap:wrap;
+}
+.post-cta b{display:block;color:var(--ink-900);font-size:16px;margin-bottom:4px}
+.post-cta span{font-size:14px;color:var(--ink-500)}
+
+@media(max-width:960px){
+  .cred-cols{grid-template-columns:1fr}
+  .cred-facts{grid-template-columns:1fr 1fr}
+  .cred-steps{grid-template-columns:1fr 1fr}
+  .blog-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .cred-top{padding:36px 24px;border-radius:24px}
+  .cred-rates{grid-template-columns:1fr;max-width:none}
+  .cred-facts{grid-template-columns:1fr;gap:16px}
+  .cred-steps{grid-template-columns:1fr}
+  .cred-box{padding:26px 22px}
+  .blog-grid{grid-template-columns:1fr}
+  .faq-q{padding:17px 18px;font-size:15.5px}
+  .faq-a-in{padding:0 18px 19px;font-size:15px}
+  .post-modal{padding:0}
+  .post-win{border-radius:0;min-height:100vh}
+  .post-win .cov{height:200px}
+  .post-win .inner{padding:26px 22px 36px}
+}
+
 /* Reveal-анімація */
 .reveal{opacity:0;transform:translateY(34px);transition:1.05s cubic-bezier(.16,.84,.28,1)}
 .reveal.in{opacity:1;transform:none}
@@ -463,9 +603,10 @@ footer{background:var(--ink-900);color:#cfe6e3;padding:60px 0 30px;margin-top:10
     </a>
     <nav class="nav-links">
       <a href="#benefits">Переваги</a>
-      <a href="#about">Про панелі</a>
-      <a href="#services">Послуги</a>
-      <a href="#works">Приклади робіт</a>
+      <a href="#credit">Кредит 0%</a>
+      <a href="#works">Роботи</a>
+      <a href="#faq">Питання</a>
+      <a href="#blog">Блог</a>
       <a href="#contacts">Контакти</a>
     </nav>
     <div class="nav-cta">
@@ -483,8 +624,11 @@ footer{background:var(--ink-900);color:#cfe6e3;padding:60px 0 30px;margin-top:10
   <button class="close" id="closeMenu" aria-label="Закрити">&times;</button>
   <a href="#benefits">Переваги</a>
   <a href="#about">Про панелі</a>
+  <a href="#credit">Кредит 0%</a>
   <a href="#services">Послуги</a>
   <a href="#works">Приклади робіт</a>
+  <a href="#faq">Часті запитання</a>
+  <a href="#blog">Блог</a>
   <a href="#contacts">Контакти</a>
   <a href="#consult" class="btn btn-primary" style="margin-top:10px">Записатись на консультацію</a>
 </div>
@@ -683,6 +827,88 @@ footer{background:var(--ink-900);color:#cfe6e3;padding:60px 0 30px;margin-top:10
   </div>
 </section>
 
+<!-- ===================== КРЕДИТ 0% ===================== -->
+<section class="section" id="credit">
+  <div class="wrap">
+    <div class="cred-top reveal">
+      <div class="in">
+        <span class="eyebrow" style="color:var(--sun-400)">Державна програма</span>
+        <h2>Сонячна станція у кредит під 0% річних</h2>
+        <p class="lead">Програма «Енергонезалежність домогосподарств» дозволяє встановити станцію без власних заощаджень: держава компенсує відсотки перші три роки й повертає частину вартості обладнання.</p>
+
+        <div class="cred-rates">
+          <div class="cred-rate"><div class="v">0%</div><div class="l">1-й рік</div></div>
+          <div class="cred-rate"><div class="v">5%</div><div class="l">2-й рік</div></div>
+          <div class="cred-rate"><div class="v">7%</div><div class="l">3-й рік</div></div>
+        </div>
+
+        <div class="cred-facts">
+          <div class="cred-fact"><div class="v">до 480 000 ₴</div><div class="l">сума кредиту (від 10 000 ₴)</div></div>
+          <div class="cred-fact"><div class="v">до 10 років</div><div class="l">строк погашення</div></div>
+          <div class="cred-fact"><div class="v">0 ₴</div><div class="l">перший внесок</div></div>
+          <div class="cred-fact"><div class="v">1–5 днів</div><div class="l">розгляд заявки банком</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cred-cols">
+      <div class="cred-box reveal">
+        <h3>Скільки повертає держава</h3>
+        <p style="font-size:14.5px;color:var(--ink-500);margin-bottom:16px">Компенсацію нараховують одноразово в рахунок погашення тіла кредиту — після того, як обладнання встановлене та введене в експлуатацію. Розмір залежить від комплектації:</p>
+        <ul class="cred-comp">
+          <li><span class="pc">20%</span><span>лише генератор</span></li>
+          <li><span class="pc">25%</span><span>генератор разом з акумулятором</span></li>
+          <li><span class="pc">30%</span><span>повний комплект — гібридна сонячна станція або генератор з акумулятором і накопичувачем</span></li>
+        </ul>
+      </div>
+
+      <div class="cred-box reveal d1">
+        <h3>Хто може отримати</h3>
+        <ul class="cred-list">
+          <li>Вік від 21 до 65 років на момент оформлення</li>
+          <li>Власник або співвласник домогосподарства</li>
+          <li>Офіційний дохід: робота, ФОП або пенсія</li>
+          <li>Будинок площею до 300 м², потужність станції від 1 до 10 кВт</li>
+          <li>Дім не в зоні активних бойових дій і не на тимчасово окупованій території</li>
+          <li>Позитивна кредитна історія, відсутність банкрутства та санкцій</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cred-box reveal" style="margin-top:24px">
+      <h3>Документи для банку</h3>
+      <div class="grid-2" style="gap:14px 40px">
+        <ul class="cred-list">
+          <li>Паспорт та ідентифікаційний код</li>
+          <li>Довідка про доходи за останні 6 місяців</li>
+          <li>Документ про право власності на будинок</li>
+        </ul>
+        <ul class="cred-list">
+          <li>Довідка про несудимість</li>
+          <li>Свідоцтво про шлюб або розірвання шлюбу</li>
+          <li>Підтвердження особового рахунку домогосподарства</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cred-steps">
+      <div class="cred-step reveal"><div class="n">1</div><b>Консультація</b><p>Рахуємо потужність станції під ваше споживання та дах.</p></div>
+      <div class="cred-step reveal d1"><div class="n">2</div><b>Кошторис</b><p>Готуємо специфікацію обладнання й рахунок для банку.</p></div>
+      <div class="cred-step reveal d2"><div class="n">3</div><b>Заявка</b><p>Ви подаєте документи в банк-партнер програми.</p></div>
+      <div class="cred-step reveal d3"><div class="n">4</div><b>Монтаж</b><p>Встановлюємо станцію та вводимо її в експлуатацію.</p></div>
+      <div class="cred-step reveal d4"><div class="n">5</div><b>Компенсація</b><p>Банк нараховує державну компенсацію на тіло кредиту.</p></div>
+    </div>
+
+    <div class="cred-note reveal">
+      <b>Важливо:</b> ми не є банком і не ухвалюємо рішень щодо кредиту — ми готуємо технічну частину: розрахунок станції, специфікацію та документи на обладнання. Остаточні умови, ставку й суму визначає банк-партнер програми індивідуально, і вони можуть змінюватися. Наведені дані актуальні на вересень 2026 року. Перед підписанням договору звіряйте умови безпосередньо у банку.
+    </div>
+
+    <div style="text-align:center;margin-top:32px">
+      <a href="#consult" class="btn btn-primary">Порахувати станцію під кредит</a>
+    </div>
+  </div>
+</section>
+
 <!-- ===================== ПРОЦЕС ===================== -->
 <section class="section" style="padding-top:40px">
   <div class="wrap">
@@ -728,6 +954,88 @@ footer{background:var(--ink-900);color:#cfe6e3;padding:60px 0 30px;margin-top:10
     </div>
   </div>
 </section>
+
+<!-- ===================== ЧАСТІ ЗАПИТАННЯ ===================== -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow reveal">Часті запитання</span>
+      <h2 class="reveal d1">Те, про що питають найчастіше</h2>
+      <p class="lead reveal d2">Якщо вашого питання тут немає — просто зателефонуйте, відповімо без зобов'язань.</p>
+    </div>
+    <div class="faq">
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false"><span>Скільки коштує сонячна станція для приватного будинку?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-a"><div class="faq-a-in"><p>Вартість залежить від потужності, типу станції та обладнання. Орієнтир: станція на 5–10 кВт закриває потреби більшості приватних будинків. Точну цифру можна назвати лише після розрахунку — ми дивимось на ваше споживання за рік, площу й нахил даху, наявність затінення.</p><p>Консультація та кошторис безкоштовні, і ви нічого не винні, якщо вирішите не встановлювати.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false"><span>За скільки років станція окупається?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-a"><div class="faq-a-in"><p>Зазвичай за <b>4–6 років</b>. Строк залежить від того, скільки електроенергії ви споживаєте і за яким тарифом платите: чим більший рахунок зараз, тим швидша окупність. Панелі при цьому служать 25+ років, тож решту часу станція працює вже «в плюс».</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false"><span>Чи працюють панелі в хмарну погоду і взимку?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-a"><div class="faq-a-in"><p>Так, працюють, але з меншою віддачею. У хмарний день станція видає приблизно 10–25% від максимуму, взимку — менше, ніж улітку, через коротший світловий день і нижче сонце.</p><p>Саме тому ми рахуємо станцію не за один сонячний день, а за річним виробітком: надлишок теплого сезону компенсує зимовий спад.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false"><span>Чи буде світло вночі та під час відключень?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-a"><div class="faq-a-in"><p>Це залежить від типу станції. Звичайна мережева станція вночі й під час відключення не працює. <b>Гібридна станція з акумулятором</b> — працює: удень вона заряджає батарею, а ввечері або під час аварії живить дім із накопиченого запасу.</p><p>Якщо для вас головне — світло під час відключень, ми одразу закладаємо в проєкт акумулятор потрібної ємності.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false"><span>Скільки триває монтаж?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-a"><div class="faq-a-in"><p>Для приватного будинку — зазвичай <b>1–3 дні</b>. Наземна станція або складний дах можуть зайняти більше. Точний строк називаємо після огляду об'єкта.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false"><span>Чи не пошкодить монтаж покрівлю?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-a"><div class="faq-a-in"><p>Ні. Ми використовуємо кріплення, розраховані під конкретний тип покрівлі — металочерепицю, профнастил, шифер, м'яку черепицю. Місця кріплень герметизуються. Якщо стан даху викликає сумніви, скажемо про це до початку робіт, а не після.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false"><span>Яка гарантія на обладнання та роботи?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-a"><div class="faq-a-in"><p>Гарантію на панелі, інвертор і акумулятор дає виробник — вона йде разом з обладнанням. Окремо ми даємо власну гарантію на виконаний монтаж. Конкретні строки залежать від обраного обладнання й фіксуються в договорі.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false"><span>Чи можна потім розширити станцію?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-a"><div class="faq-a-in"><p>Так, якщо це закласти заздалегідь. Тому на етапі проєктування ми питаємо про плани: чи буде тепловий насос, електромобіль, добудова. Інвертор із запасом потужності коштує трохи дорожче, зате потім не доведеться міняти його цілком.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false"><span>Чи можу я оформити станцію в кредит під 0%?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-a"><div class="faq-a-in"><p>Так, якщо ви відповідаєте вимогам державної програми «Енергонезалежність домогосподарств»: власник будинку до 300 м², вік 21–65 років, офіційний дохід, позитивна кредитна історія. Рішення ухвалює банк.</p><p>Ми з нашого боку готуємо розрахунок, специфікацію обладнання й рахунок — усе, що потрібно подати разом із заявкою.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false"><span>З чого почати?</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="faq-a"><div class="faq-a-in"><p>Зателефонуйте за номером <b>+380 67 163 44 46</b> або залиште заявку на сайті. Ми з'ясуємо ваші потреби, зорієнтуємо за вартістю й домовимось про виїзд на об'єкт.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== БЛОГ ===================== -->
+<section class="section" id="blog" style="background:var(--paper-soft)">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow reveal">SolarPro Блог</span>
+      <h2 class="reveal d1">Корисне про сонячну енергію</h2>
+      <p class="lead reveal d2">Розбираємо на практиці те, що справді впливає на ваш рахунок за світло та на вибір станції.</p>
+    </div>
+    <div class="blog-grid" id="blogGrid"></div>
+  </div>
+</section>
+
+<!-- вікно статті -->
+<div class="post-modal" id="postModal" role="dialog" aria-modal="true" aria-labelledby="postTitle">
+  <div class="post-win">
+    <button class="post-close" id="postClose" aria-label="Закрити статтю">&times;</button>
+    <div class="cov" id="postCover"></div>
+    <div class="inner">
+      <div class="post-meta"><span class="post-tag" id="postTag"></span><span id="postDate"></span></div>
+      <h2 id="postTitle"></h2>
+      <div class="post-body" id="postBody"></div>
+      <div class="post-cta">
+        <div><b>Хочете порахувати станцію для свого будинку?</b><span>Консультація та кошторис — безкоштовно.</span></div>
+        <a href="#consult" class="btn btn-primary" id="postCta">Залишити заявку</a>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- ===================== ФОРМА / CTA ===================== -->
 <section class="section" id="consult">
@@ -831,9 +1139,10 @@ footer{background:var(--ink-900);color:#cfe6e3;padding:60px 0 30px;margin-top:10
       <div class="foot-col">
         <h4>Розділи</h4>
         <a href="#benefits">Переваги</a>
-        <a href="#about">Про панелі</a>
-        <a href="#services">Послуги</a>
+        <a href="#credit">Кредит під 0%</a>
         <a href="#works">Приклади робіт</a>
+        <a href="#faq">Часті запитання</a>
+        <a href="#blog">Блог</a>
       </div>
       <div class="foot-col">
         <h4>Зв'язок</h4>
@@ -849,6 +1158,7 @@ footer{background:var(--ink-900);color:#cfe6e3;padding:60px 0 30px;margin-top:10
   </div>
 </footer>
 
+<script src="posts.js"></script>
 <script>
 /* Nav shadow on scroll */
 const nav=document.getElementById('nav');
@@ -885,6 +1195,111 @@ const cio=new IntersectionObserver((entries)=>{
   entries.forEach(e=>{if(e.isIntersecting){runCounter(e.target);cio.unobserve(e.target)}});
 },{threshold:.5});
 document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+/* ===== Акордеон «Часті запитання» ===== */
+(function(){
+  const items=[...document.querySelectorAll('.faq-item')];
+  if(!items.length) return;
+  function shut(it){
+    it.classList.remove('open');
+    it.querySelector('.faq-q').setAttribute('aria-expanded','false');
+    it.querySelector('.faq-a').style.maxHeight=null;
+  }
+  function show(it){
+    it.classList.add('open');
+    it.querySelector('.faq-q').setAttribute('aria-expanded','true');
+    const a=it.querySelector('.faq-a');
+    a.style.maxHeight=a.scrollHeight+'px';
+  }
+  items.forEach(it=>{
+    it.querySelector('.faq-q').addEventListener('click',()=>{
+      const wasOpen=it.classList.contains('open');
+      items.forEach(shut);
+      if(!wasOpen) show(it);
+    });
+  });
+  window.addEventListener('resize',()=>{
+    const it=document.querySelector('.faq-item.open');
+    if(it){const a=it.querySelector('.faq-a');a.style.maxHeight=a.scrollHeight+'px';}
+  });
+})();
+
+/* ===== Блог: вивід карток і читання статті ===== */
+(function(){
+  const grid=document.getElementById('blogGrid');
+  const modal=document.getElementById('postModal');
+  if(!grid||!modal||typeof POSTS==='undefined') return;
+
+  const MONTHS=['січня','лютого','березня','квітня','травня','червня',
+                'липня','серпня','вересня','жовтня','листопада','грудня'];
+  function human(iso){
+    const d=new Date(iso);
+    if(isNaN(d)) return iso;
+    return d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear();
+  }
+  function esc(t){
+    return String(t).replace(/[&<>"]/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+    });
+  }
+
+  var posts=POSTS.slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date));});
+
+  grid.innerHTML = posts.map(function(p,i){
+    var delay = i%3===1 ? ' d1' : (i%3===2 ? ' d2' : '');
+    return '<button class="post-card reveal'+delay+'" data-i="'+i+'">'
+      + '<div class="cov" style="background-image:url(\''+esc(p.cover)+'\')"></div>'
+      + '<div class="bd">'
+      + '<div class="post-meta"><span class="post-tag">'+esc(p.tag)+'</span><span>'+human(p.date)+'</span></div>'
+      + '<h3>'+esc(p.title)+'</h3>'
+      + '<p>'+esc(p.excerpt)+'</p>'
+      + '<span class="more">Читати<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>'
+      + '</div></button>';
+  }).join('');
+
+  var cover=document.getElementById('postCover'),
+      tag=document.getElementById('postTag'),
+      date=document.getElementById('postDate'),
+      title=document.getElementById('postTitle'),
+      body=document.getElementById('postBody'),
+      closeBtn=document.getElementById('postClose');
+
+  var lastFocused=null;
+  function openPost(i){
+    var p=posts[i]; if(!p) return;
+    lastFocused=document.activeElement;
+    cover.style.backgroundImage="url('"+p.cover+"')";
+    tag.textContent=p.tag;
+    date.textContent=human(p.date);
+    title.textContent=p.title;
+    body.innerHTML=p.body;
+    modal.classList.add('open');
+    document.body.style.overflow='hidden';
+    modal.scrollTop=0;
+    closeBtn.focus();
+  }
+  function closePost(){
+    modal.classList.remove('open');
+    document.body.style.overflow='';
+    if(lastFocused) lastFocused.focus();
+  }
+
+  grid.addEventListener('click',function(e){
+    var card=e.target.closest('.post-card');
+    if(card) openPost(+card.dataset.i);
+  });
+  closeBtn.addEventListener('click',closePost);
+  document.getElementById('postCta').addEventListener('click',closePost);
+  modal.addEventListener('click',function(e){ if(e.target===modal) closePost(); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&modal.classList.contains('open')) closePost();
+  });
+
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.14});
+  grid.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+})();
 
 /* ===== Інтерактивна сцена: точки з поясненнями ===== */
 (function(){
